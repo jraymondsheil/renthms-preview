@@ -1,0 +1,959 @@
+<!doctype html>
+<html lang="en" data-logo="rising" data-line="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hawthorne Management Services | Apartment communities in Mundelein, Illinois</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Design mockup for RentHMS.com: Hawthorne Management Services, owners of and investors in rental communities in Mundelein, Illinois.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+/* ------------------------------------------------------------------
+   RentHMS.com design mockup, second pass. One page, plus a page per
+   property. Written from scratch; no code taken from any other site.
+   Royal blue and white, with limestone as the neutral.
+   ------------------------------------------------------------------ */
+:root{
+  --blue:#1C3FAA; --blue-deep:#142E82; --navy:#0B1740; --tint:#E8EDFB;
+  --white:#fff; --ink:#131A2E; --muted:#5A6175; --line:rgba(19,26,46,.14);
+  --stone:#F4F1EA; --stone-2:#E7E1D4; --tan:#B9A98C;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --hdr:76px; --wrap:1240px; --gut:32px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--white);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+h1,h2,h3,p,dl,dd,figure,ul{margin:0;padding:0}
+ul{list-style:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.on-dark :focus-visible,.hdr:not(.solid) :focus-visible{outline-color:#fff}
+[hidden]{display:none!important}
+
+.wrap{width:100%;max-width:calc(var(--wrap) + var(--gut)*2);margin-inline:auto;padding-inline:var(--gut)}
+section[id]{scroll-margin-top:calc(var(--hdr) - 1px)}
+
+.eyebrow{display:flex;align-items:center;gap:12px;font:600 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--blue)}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
+.on-dark .eyebrow{color:rgba(255,255,255,.78)}
+.h2{font:400 clamp(38px,4.7vw,66px)/1.02 var(--serif);letter-spacing:-.012em;text-wrap:balance}
+.h2 em,.h1 em,.state-text em{font-style:italic;color:var(--blue)}
+.on-dark .h2 em,.hero .h1 em{color:#fff}
+.lede{font-size:clamp(18px,1.5vw,21px);line-height:1.55;color:var(--muted);max-width:56ch}
+.on-dark .lede{color:rgba(255,255,255,.82)}
+
+.btn{display:inline-flex;align-items:center;gap:12px;padding:15px 22px;font:600 14px/1 var(--sans);letter-spacing:.02em;border:1px solid transparent;transition:background .25s,color .25s,border-color .25s;white-space:nowrap}
+.btn i{font-style:normal;transition:transform .25s}
+.btn:hover i{transform:translateX(4px)}
+.btn-white{background:#fff;color:var(--blue)} .btn-white:hover{background:var(--tint)}
+.btn-ghost{border-color:rgba(255,255,255,.55);color:#fff} .btn-ghost:hover{background:rgba(255,255,255,.12);border-color:#fff}
+.btn-blue{background:var(--blue);color:#fff} .btn-blue:hover{background:var(--blue-deep)}
+.btn-line{border-color:var(--blue);color:var(--blue)} .btn-line:hover{background:var(--blue);color:#fff}
+
+.js .rv{opacity:0;transform:translateY(20px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+
+/* ---------- header ---------- */
+.hdr{position:fixed;inset:0 0 auto 0;z-index:60;height:var(--hdr);color:#fff;transition:background .3s,color .3s,box-shadow .3s}
+.hdr.solid{background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.hdr-in{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:flex;align-items:center;gap:12px;color:inherit}
+.hdr.solid .logo{color:var(--blue)}
+.mark{width:34px;height:34px;flex:none;display:none}
+html[data-logo="blossom"] .mark-blossom,html[data-logo="seal"] .mark-seal,html[data-logo="rising"] .mark-rising{display:block}
+.logo-text{display:flex;flex-direction:column;gap:5px}
+.logo-text b{font:400 27px/.9 var(--serif);letter-spacing:-.005em}
+.logo-text i{font:600 9px/1 var(--sans);font-style:normal;letter-spacing:.26em;text-transform:uppercase;opacity:.85}
+html[data-logo="word"] .logo-text{gap:6px;padding-left:14px;border-left:1px solid currentColor}
+html[data-logo="word"] .logo-text b{font-size:30px}
+html[data-logo="caps"] .logo-text,html[data-logo="gable"] .logo-text{gap:8px}
+html[data-logo="caps"] .logo-text b,.logo-text .nm-gable{font:600 19px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase}
+html[data-logo="caps"] .logo-text i,html[data-logo="gable"] .logo-text i{letter-spacing:.3em}
+/* the name itself changes in three options: a roof over the word, a roof on the H, a gabled A */
+.nm{display:none}
+.nm-std{display:block}
+html[data-logo="roof"] .nm-std,html[data-logo="househ"] .nm-std,html[data-logo="gable"] .nm-std{display:none}
+html[data-logo="roof"] .nm-roof,html[data-logo="househ"] .nm-househ,html[data-logo="gable"] .nm-gable{display:block}
+.nm svg{max-width:none;overflow:visible}
+.nm-roof{position:relative;padding-top:.36em}
+.nm-roof svg{position:absolute;left:-5%;top:0;width:110%;height:.32em}
+.nm-househ{padding-top:.3em}
+.hh{position:relative;display:inline-block}
+.hh svg{position:absolute;left:50%;bottom:.69em;width:.9em;height:.34em;transform:translateX(-50%)}
+.ga{display:inline-block;height:.73em;width:.8em;margin-right:.22em;vertical-align:baseline}
+.ln{display:none}
+html[data-line="ms"] .ln-ms,html[data-line="ri"] .ln-ri{display:inline}
+.nav{display:flex;align-items:center;gap:30px}
+.nav a{font:500 14.5px/1 var(--sans);position:relative;padding:8px 0}
+.nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav a:not(.btn):hover::after{transform:scaleX(1)}
+.nav .sep{width:1px;height:18px;background:currentColor;opacity:.3}
+.nav .btn{padding:12px 18px}
+.hdr.solid .nav .btn{background:var(--blue);color:#fff;border-color:var(--blue)}
+.burger{display:none;width:44px;height:44px;margin-right:-10px;position:relative}
+.burger span{position:absolute;left:10px;right:10px;height:1.5px;background:currentColor;transition:transform .3s,top .3s}
+.burger span:first-child{top:17px} .burger span:last-child{top:26px}
+.menu-open .burger span:first-child{top:21.5px;transform:rotate(45deg)}
+.menu-open .burger span:last-child{top:21.5px;transform:rotate(-45deg)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:max(640px,100svh);display:flex;align-items:flex-end;color:#fff;background:var(--navy);overflow:hidden;isolation:isolate}
+.slide{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;opacity:0;transition:opacity 1.6s ease}
+.slide.on{opacity:1;animation:drift 9s ease-out forwards}
+@keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.1)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(90deg,rgba(11,23,64,.9) 0%,rgba(28,63,170,.7) 42%,rgba(28,63,170,.14) 100%),
+  linear-gradient(0deg,rgba(11,23,64,.72) 0%,rgba(11,23,64,0) 46%)}
+.hero-in{padding-top:calc(var(--hdr) + 56px);padding-bottom:44px;width:100%}
+.hero .eyebrow{color:rgba(255,255,255,.82)}
+.h1{font:400 clamp(44px,6.6vw,98px)/.98 var(--serif);letter-spacing:-.018em;max-width:15ch;margin:26px 0 28px;text-wrap:balance}
+.hero .lede{color:rgba(255,255,255,.88);max-width:50ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.hero-foot{display:flex;align-items:center;gap:24px;margin-top:72px;padding-top:20px;border-top:1px solid rgba(255,255,255,.28)}
+.ticks{display:flex;gap:8px}
+.ticks button{width:44px;height:22px;position:relative}
+.ticks button::before{content:"";position:absolute;left:0;right:0;top:10px;height:2px;background:rgba(255,255,255,.35)}
+.ticks button.on::before{background:#fff}
+.hero-cap{font:500 12px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+
+/* ---------- statement and figures ---------- */
+.state{padding:clamp(76px,9vw,136px) 0 clamp(60px,7vw,104px);text-align:center}
+.state-text{font:400 clamp(30px,3.7vw,54px)/1.14 var(--serif);letter-spacing:-.01em;max-width:21em;margin-inline:auto;text-wrap:balance}
+.state .rule{width:1px;height:76px;background:var(--blue);opacity:.45;margin:clamp(32px,4vw,52px) auto}
+.figs{display:grid;grid-template-columns:repeat(3,1fr);max-width:1000px;margin-inline:auto}
+.figs>div{padding:6px 16px}
+.figs>div+div{border-left:1px solid var(--line)}
+.fig{font:400 clamp(30px,5.2vw,74px)/.95 var(--serif);color:var(--blue);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.fig-l{margin-top:12px;font:600 12px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- services: intro, then two alternating bands ---------- */
+.svc-intro{display:grid;grid-template-columns:6fr 5fr;gap:clamp(32px,6vw,96px);align-items:end;padding-top:clamp(40px,5vw,72px);padding-bottom:clamp(48px,6vw,84px);border-top:1px solid var(--line)}
+.svc-intro .h2{margin-top:22px}
+.svc-intro .btn{margin-top:26px}
+.band{padding:0 0 clamp(64px,8vw,116px)}
+.band.blue{background:var(--blue);color:#fff;padding-top:clamp(64px,8vw,116px)}
+.band-in{display:grid;grid-template-columns:6fr 5fr;gap:clamp(32px,6vw,96px);align-items:center}
+.band.flip .band-in{grid-template-columns:5fr 6fr}
+.band.flip figure{order:2}
+/* a thin frame with a narrow mat, so the photo sits on the page instead of floating */
+/* the frame is an outline set 10px outside the photo, so the photo is clipped exactly at its own edge when it zooms */
+.band figure{aspect-ratio:3/2;overflow:hidden;margin:11px;outline:1px solid var(--tan);outline-offset:10px}
+.band.blue figure{outline-color:rgba(255,255,255,.5)}
+.band img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.band figure:hover img{transform:scale(1.04)}
+.band h3{font:400 clamp(36px,4.2vw,60px)/1 var(--serif);letter-spacing:-.012em;margin:20px 0 18px}
+.band p{color:var(--muted);max-width:46ch}
+.band.blue p{color:rgba(255,255,255,.86)}
+.band ul{margin-top:28px;border-top:1px solid var(--line);max-width:46ch}
+.band li{padding:14px 0;border-bottom:1px solid var(--line);font-weight:500;display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.band li span{font-weight:400;font-size:15px;opacity:.78;text-align:right}
+.band.blue ul,.band.blue li{border-color:rgba(255,255,255,.28)}
+.band .btn{margin-top:30px}
+
+/* ---------- portfolio: map and tiles side by side ---------- */
+.pf{background:var(--stone);padding:clamp(84px,10vw,140px) 0 clamp(72px,8vw,120px)}
+.pf-head{display:grid;grid-template-columns:7fr 5fr;gap:40px;align-items:end}
+.pf-head .h2{margin-top:22px}
+.pf-split{display:grid;grid-template-columns:minmax(0,47fr) minmax(0,53fr);gap:28px;margin-top:48px;align-items:start;padding-right:max(var(--gut),calc((100vw - var(--wrap))/2))}
+/* the map fills the whole left side, edge to centre, and stays put while the tiles scroll */
+.map.pf-map{position:sticky;top:var(--hdr);height:calc(100vh - var(--hdr));min-height:460px}
+.pf-right{min-width:0}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pcard{background:#fff;display:flex;flex-direction:column;position:relative;border:1px solid var(--line);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;user-select:none}
+.pcard::after{content:"";position:absolute;left:-1px;right:-1px;bottom:-1px;height:3px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.pcard:hover,.pcard.hl{transform:translateY(-5px);box-shadow:0 22px 40px -24px rgba(11,23,64,.45)}
+.pcard:hover::after,.pcard.hl::after{transform:scaleX(1)}
+.pcard.wide{grid-column:1/-1}
+.pcard-media{aspect-ratio:4/3;overflow:hidden;position:relative;background:var(--tint)}
+.pcard.wide .pcard-media{aspect-ratio:2/1}
+.pcard-media img,.pcard-media svg{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.pcard:hover .pcard-media img{transform:scale(1.05)}
+.pcard-body{padding:20px 22px 20px;display:flex;flex-direction:column;flex:1}
+.pcard h3{font:400 30px/1.05 var(--serif);margin:0 0 4px}
+.pcard-addr{font-size:14.5px;color:var(--muted)}
+.pcard-foot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font:600 13.5px/1 var(--sans)}
+.pcard-foot span:first-child{color:var(--muted);font-weight:500}
+.go{color:var(--blue);display:flex;align-items:center;gap:10px}
+.go i{font-style:normal;transition:transform .25s}
+.pcard:hover .go i{transform:translateX(5px)}
+.dragging{scroll-snap-type:none!important;cursor:grabbing!important;scroll-behavior:auto!important}
+.dragging a{pointer-events:none}
+
+.map{background:var(--stone-2);position:relative;overflow:hidden;isolation:isolate}
+.lmap{position:absolute;inset:0}
+.leaflet-container{font:inherit;background:var(--stone-2)}
+.leaflet-control-attribution{font-size:10px}
+.leaflet-bar a{border-radius:0!important;color:var(--blue)}
+.mk{width:0!important;height:0!important;transition:opacity .3s}
+.mk-dot{position:absolute;left:-10px;top:-10px;width:20px;height:20px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 2px 8px rgba(11,23,64,.4);transition:transform .25s;cursor:pointer}
+.mk-t{position:absolute;left:16px;top:-12px;white-space:nowrap;background:#fff;color:var(--ink);font:600 12.5px/1 var(--sans);padding:6px 9px;box-shadow:0 2px 10px rgba(11,23,64,.2);transition:background .2s,color .2s;cursor:pointer}
+.mk.left .mk-t{left:auto;right:16px}
+.mk:hover .mk-dot,.mk.hl .mk-dot,.mk.on .mk-dot{transform:scale(1.3)}
+.mk:hover .mk-t,.mk.hl .mk-t,.mk.on .mk-t{background:var(--blue);color:#fff}
+.mk.dim{opacity:.28}
+.mk-wrap{position:absolute}
+
+/* ---------- team: one owner per row, large portrait, sides alternating ---------- */
+.team{padding:clamp(72px,8vw,120px) 0 clamp(84px,10vw,150px)}
+/* the label and the rows share one centred column, so the space either side is even */
+.team .eyebrow,#people{max-width:940px;margin-inline:auto}
+.owner{display:grid;grid-template-columns:300px 1fr;gap:clamp(36px,5vw,72px);align-items:center;margin-top:clamp(48px,6vw,80px)}
+.owner:first-of-type{margin-top:44px}
+.owner.flip{grid-template-columns:1fr 300px}
+.owner.flip .owner-pic{order:2}
+/* the colour square sits 14px out from the portrait, so it scales with it */
+.owner-pic{position:relative;padding:0 14px 14px 0}
+.owner.flip .owner-pic{padding:0 0 14px 14px}
+.owner-block{position:absolute;right:0;bottom:0;width:58%;height:58%;background:var(--blue)}
+.owner.flip .owner-block{right:auto;left:0}
+.owner:nth-of-type(3n+2) .owner-block{background:var(--navy)}
+.owner:nth-of-type(3n) .owner-block{background:var(--tan)}
+.owner-photo{position:relative;aspect-ratio:1/1;background:var(--stone);display:grid;place-items:center;overflow:hidden}
+.owner-photo img{width:100%;height:100%;object-fit:cover}
+.owner-photo span{font:400 112px/1 var(--serif);color:var(--blue);opacity:.9}
+.owner-photo small{position:absolute;left:14px;bottom:12px;font:600 9.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.owner h3{font:400 clamp(36px,3.6vw,52px)/1 var(--serif);letter-spacing:-.014em}
+.owner-role{font:600 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin:16px 0 26px}
+.owner-bio p{color:var(--muted);max-width:52ch}
+.owner-bio p+p{margin-top:16px}
+
+/* ---------- residents ---------- */
+.res{background:var(--stone);padding:clamp(84px,10vw,140px) 0}
+.res-grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(40px,6vw,96px);align-items:start}
+.res .h2{margin:22px 0 24px}
+.res-list{border-top:1px solid var(--line)}
+.res-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.res-row b{font:400 25px/1.1 var(--serif);display:block}
+.res-row small{font-size:14px;color:var(--muted)}
+.res-row a,.res-row button{font:600 13.5px/1 var(--sans);color:var(--blue);white-space:nowrap;padding:10px 0;border-bottom:1px solid transparent;transition:border-color .2s}
+.res-row a:hover,.res-row button:hover{border-color:var(--blue)}
+
+/* ---------- contact ---------- */
+.contact{background:var(--blue);color:#fff;padding:clamp(84px,10vw,140px) 0}
+.contact-grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(40px,6vw,96px);align-items:start}
+.contact .h2{margin:22px 0 24px}
+.office{margin-top:44px;border-top:1px solid rgba(255,255,255,.28)}
+.office div{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.28);font-size:15.5px}
+.office dt{font:600 11px/1.6 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.office dd{text-align:right;color:rgba(255,255,255,.92)}
+.card{background:#fff;color:var(--ink);padding:clamp(24px,3.2vw,44px)}
+.card legend,.flabel{font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding:0;margin-bottom:10px;display:block}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.seg{display:flex}
+.seg label{position:relative;flex:1 1 auto;min-width:0}
+.seg label+label{margin-left:-1px}
+.seg input{position:absolute;opacity:0;inset:0}
+.seg span{display:block;padding:14px 10px;border:1px solid var(--line);text-align:center;white-space:nowrap;font:500 14px/1.1 var(--sans);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.seg label:hover span{color:var(--blue)}
+.seg input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff;position:relative}
+.seg input:focus-visible+span{outline:2px solid var(--blue);outline-offset:3px;position:relative}
+@media (min-width:1001px) and (max-width:1180px){.seg span{font-size:12.5px;padding-inline:5px}}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.frow.one{grid-template-columns:1fr}
+.field input,.field select,.field textarea{width:100%;font:400 16px/1.4 var(--sans);color:var(--ink);background:var(--stone);border:1px solid transparent;border-bottom-color:var(--tan);padding:13px 14px;border-radius:0;transition:border-color .2s,background .2s}
+.field textarea{min-height:120px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-color:var(--blue);background:#fff}
+.cond{animation:fade .4s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hint{margin-top:16px;padding:12px 14px;background:var(--tint);font-size:14.5px;color:var(--blue-deep)}
+.hp-field{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.sms-disclosure{margin-top:22px;font-size:13px;line-height:1.55;color:var(--muted)}
+.sms-disclosure a{color:var(--blue);border-bottom:1px solid currentColor}
+.fend{display:flex;justify-content:space-between;align-items:center;gap:16px 20px;flex-wrap:wrap;margin-top:20px;padding-top:22px;border-top:1px solid var(--line)}
+.cf-turnstile{min-height:65px}
+.form-status{margin-top:12px;font-size:14.5px;font-weight:500;color:#A3231C}
+.form-status:empty{display:none}
+.sent h3{font:400 40px/1.05 var(--serif);margin-bottom:14px}
+.sent p{color:var(--muted);margin-bottom:24px}
+
+/* ---------- footer ---------- */
+.ftr{background:var(--navy);color:#fff;padding:72px 0 28px}
+.ftr-grid{display:grid;grid-template-columns:5fr 2fr 3fr 2fr;gap:40px}
+.ftr .logo{color:#fff}
+.ftr-tag{font:italic 400 30px/1.1 var(--serif);margin-top:28px}
+.ftr h4{font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.6);margin:6px 0 18px}
+.ftr li{margin-bottom:10px;font-size:15.5px;color:rgba(255,255,255,.88)}
+.ftr li a:hover{text-decoration:underline;text-underline-offset:4px}
+.ftr-legal{display:flex;align-items:center;gap:14px}
+.ftr-legal img{width:40px;height:auto}
+.ftr-base{align-items:center;margin-top:64px;padding-top:22px;border-top:1px solid rgba(255,255,255,.18);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13.5px;color:rgba(255,255,255,.6)}
+
+/* ---------- property detail: opens in place, beside the map ---------- */
+.detail{--pad:clamp(22px,2.6vw,40px);background:#fff;border:1px solid var(--line);overflow:hidden}
+.d-in{padding:var(--pad);animation:panel .6s cubic-bezier(.2,.7,.2,1)}
+@keyframes panel{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+.d-bar{display:flex;justify-content:space-between;align-items:center;gap:20px;font:600 13.5px/1 var(--sans);color:var(--blue);padding-bottom:16px;margin-bottom:28px;border-bottom:1px solid var(--line)}
+.d-bar a{padding:8px 0;border-bottom:1px solid transparent} .d-bar a:hover{border-color:var(--blue)}
+.d-bar nav{display:flex;gap:24px}
+.d-name{font:400 clamp(44px,5.2vw,78px)/.95 var(--serif);letter-spacing:-.018em;margin:18px 0 16px;text-wrap:balance}
+.d-name:focus{outline:none}
+.d-meta{display:flex;flex-wrap:wrap;gap:6px 0;font-size:16px;color:var(--muted)}
+.d-meta span+span::before{content:"";display:inline-block;width:1px;height:14px;background:var(--tan);margin:0 14px;vertical-align:-1px}
+.strip{display:flex;gap:12px;margin:26px calc(var(--pad)*-1) 0;padding-inline:var(--pad);scroll-padding-inline:var(--pad);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab}
+.strip::-webkit-scrollbar{display:none}
+.strip figure{flex:none;height:clamp(220px,36vh,380px);aspect-ratio:3/2;scroll-snap-align:start;background:var(--tint);position:relative;overflow:hidden}
+.strip img,.strip svg{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.strip figcaption{position:absolute;left:12px;bottom:12px;background:#fff;padding:7px 10px;font:600 10.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.d-photos-foot{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+.count{font:500 14px/1 var(--sans);color:var(--muted);font-variant-numeric:tabular-nums}
+.arrows{display:flex;gap:8px}
+.arrow{width:42px;height:42px;border:1px solid var(--line);display:grid;place-items:center;font-size:17px;transition:background .2s,color .2s,border-color .2s}
+.arrow:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.d-lede{font:400 clamp(22px,2vw,28px)/1.25 var(--serif);margin-top:30px}
+.more{margin-top:14px;color:var(--muted);font-size:16px}
+.spec{display:grid;grid-template-columns:1fr 1fr;column-gap:36px;margin-top:28px;border-top:1px solid var(--ink)}
+.spec div{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)}
+.spec dt{font:600 11px/1.7 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.spec dd{text-align:right;font-weight:500;white-space:nowrap}
+.spec .spec-wide{grid-column:1/-1}
+.spec dd a{color:var(--blue);border-bottom:1px solid currentColor}
+.spec dd.tbc{color:var(--muted);font-weight:400}
+.d-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.d-next{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:36px calc(var(--pad)*-1) calc(var(--pad)*-1);padding:26px var(--pad);background:var(--blue);color:#fff;transition:background .3s}
+.d-next:hover{background:var(--blue-deep)}
+.d-next small{display:block;font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;opacity:.78}
+.d-next b{display:block;font:400 clamp(30px,3.4vw,46px)/1 var(--serif);margin-top:12px}
+.d-next i{font:400 40px/1 var(--serif);font-style:normal;transition:transform .35s}
+.d-next:hover i{transform:translateX(8px)}
+.art-bg{fill:var(--tint)} .art-l{fill:none;stroke:var(--blue);stroke-width:1.4;opacity:.55} .art-f{fill:var(--blue);opacity:.1}
+.art-t{font:600 9px var(--sans);letter-spacing:.16em;fill:var(--blue);opacity:.75;text-transform:uppercase}
+
+/* ---------- mockup options (not part of the site) ---------- */
+.clean .opts{display:none}
+.clean .rv{opacity:1!important;transform:none!important}
+.shot #home{padding-top:var(--hdr)}
+.shot-split .pf{padding-top:0}
+.shot-split .pf>.wrap{display:none}
+.shot-split .pf-split{margin-top:0}
+#split{scroll-margin-top:var(--hdr)}
+.opts{position:fixed;right:16px;bottom:16px;z-index:80;font:500 13px/1.3 var(--sans)}
+.opts-btn{background:var(--ink);color:#fff;padding:11px 14px;box-shadow:0 8px 24px -8px rgba(0,0,0,.5)}
+.opts-panel{position:absolute;right:0;bottom:calc(100% + 8px);width:272px;background:#fff;color:var(--ink);border:1px solid var(--line);padding:16px;box-shadow:0 18px 40px -18px rgba(0,0,0,.45)}
+.opts-panel h5{margin:0 0 8px;font:600 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.opts-panel div{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px}
+.opts-panel button{padding:9px 4px;border:1px solid var(--line);font-size:12.5px}
+.opts-panel button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.opts-panel p{font-size:12px;color:var(--muted)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1000px){
+  :root{--gut:24px}
+  .nav{position:fixed;inset:var(--hdr) 0 0 0;background:var(--blue);color:#fff;flex-direction:column;align-items:flex-start;gap:0;padding:20px var(--gut) 32px;transform:translateY(-12px);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;overflow:auto}
+  .menu-open .nav{opacity:1;transform:none;pointer-events:auto}
+  .nav a:not(.btn){font:400 40px/1.1 var(--serif);padding:14px 0;width:100%;border-bottom:1px solid rgba(255,255,255,.22)}
+  .nav a:not(.btn)::after,.nav .sep{display:none}
+  .nav .btn,.hdr.solid .nav .btn{margin-top:28px;background:#fff;color:var(--blue);border-color:#fff;padding:16px 22px}
+  .menu-open .hdr{background:var(--blue);color:#fff;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .menu-open .hdr .logo{color:#fff}
+  .menu-open body{overflow:hidden}
+  .burger{display:block}
+  .svc-intro,.band-in,.band.flip .band-in,.pf-head,.pf-split,.owner,.owner.flip,.res-grid,.contact-grid{grid-template-columns:1fr}
+  .band.flip figure{order:0}
+  .pf-head{gap:20px}
+  /* on a phone the tiles become a row you swipe through, with the map underneath */
+  .tiles{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(var(--gut)*-1);padding:6px var(--gut) 18px;scroll-padding-inline:var(--gut)}
+  .tiles::-webkit-scrollbar{display:none}
+  .tiles .pcard{flex:none;width:min(78vw,340px);scroll-snap-align:start}
+  .pcard.wide .pcard-media{aspect-ratio:4/3}
+  .pf-split{padding-inline:var(--gut)}
+  .map.pf-map{position:relative;top:auto;height:380px;min-height:0;order:2}
+  .ftr-grid{grid-template-columns:1fr 1fr}
+  .ftr-grid>div:first-child{grid-column:1/-1}
+}
+@media (max-width:640px){
+  :root{--gut:20px;--hdr:66px}
+  body{font-size:16px}
+  .logo-text b{font-size:24px} .mark{width:30px;height:30px}
+  .hero-in{padding-bottom:28px}
+  .hero-foot{margin-top:48px}
+  .hero-cta .btn{flex:1;justify-content:space-between}
+  .figs>div{padding:4px 6px}
+  .fig-l{font-size:10px;letter-spacing:.12em}
+  .frow{grid-template-columns:1fr}
+  .seg{display:grid;grid-template-columns:1fr 1fr}
+  .seg label+label{margin-left:0}
+  .seg label:nth-child(even){margin-left:-1px}
+  .seg label:nth-child(n+3){margin-top:-1px}
+  .fend .btn{flex:1;justify-content:space-between}
+  .owner{gap:24px}
+  .owner.flip .owner-pic{order:0}
+  .owner-pic{max-width:240px}
+  .owner-photo span{font-size:84px}
+  .d-bar nav a:first-child{display:none}
+  .spec{grid-template-columns:1fr}
+  .d-actions .btn{flex:1;justify-content:space-between}
+  .strip figure{height:auto;width:76vw}
+  .res-row{align-items:flex-start;flex-direction:column;gap:4px}
+  .opts{right:10px;bottom:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- shared mask for the blossom mark -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <mask id="bl-hole"><rect width="32" height="32" fill="#fff"/><circle cx="16" cy="16" r="3" fill="#000"/></mask>
+</defs></svg>
+
+<template id="logo-tpl">
+  <svg class="mark mark-blossom" viewBox="0 0 32 32" aria-hidden="true"><g fill="currentColor" mask="url(#bl-hole)">
+    <circle cx="16" cy="7.6" r="5.1"/><circle cx="23.99" cy="13.4" r="5.1"/><circle cx="20.94" cy="22.8" r="5.1"/><circle cx="11.06" cy="22.8" r="5.1"/><circle cx="8.01" cy="13.4" r="5.1"/>
+  </g></svg>
+  <svg class="mark mark-rising" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M3 30V20.5L6.5 17 10 20.5V30ZM12.5 30V14L16 10.5 19.5 14V30ZM22 30V7.5L25.5 4 29 7.5V30Z"/></svg>
+  <svg class="mark mark-seal" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.6" fill="none" stroke="currentColor" stroke-width="1.4"/><!-- the H is drawn as shapes, mirrored about the centre (16,16), so it cannot sit off-centre the way a typed letter can --><path fill="currentColor" d="M11.6 8.5h2v15h-2zM18.4 8.5h2v15h-2zM13.6 15.6h4.8v.8h-4.8zM10.6 8.5h4v.7h-4zM10.6 22.8h4v.7h-4zM17.4 8.5h4v.7h-4zM17.4 22.8h4v.7h-4z"/></svg>
+  <span class="logo-text">
+    <b class="nm nm-std">Hawthorne</b>
+    <b class="nm nm-roof"><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 9 36 1.5 100 9" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>Hawthorne</b>
+    <b class="nm nm-househ"><span class="hh">H<svg viewBox="0 0 24 10" aria-hidden="true"><path d="M1.5 9 12 1.5 22.5 9" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span>awthorne</b>
+    <b class="nm nm-gable">H<svg class="ga" viewBox="0 0 20 18" aria-hidden="true"><path d="M1.7 18 10 1.8 18.3 18" fill="none" stroke="currentColor" stroke-width="2.9"/><rect x="8" y="10.6" width="4" height="4" fill="currentColor"/></svg>WTHORNE</b>
+    <i><span class="ln ln-ms">Management Services</span><span class="ln ln-ri">Residential Investment</span></i>
+  </span>
+</template>
+
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-in">
+    <a class="logo" href="#top" aria-label="Hawthorne Management Services, home"></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#approach">Approach</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#team">Team</a>
+      <span class="sep" aria-hidden="true"></span>
+      <a href="#residents">Find a home</a>
+      <a class="btn btn-ghost" href="#contact">Contact us <i>→</i></a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- ================= ONE-PAGE SITE ================= -->
+<main id="home">
+  <section class="hero" id="top">
+    <div class="slide on" style="background-image:url(img/user-a.jpg)" data-cap="Morris Station · 140 apartments"></div>
+    <div class="slide" style="background-image:url(img/lv-exterior-1.jpg)" data-cap="Lakeside Village · 155 apartments"></div>
+    <div class="slide" style="background-image:url(img/lv-exterior-4.jpg)" data-cap="Lakeside Village · Mundelein"></div>
+    <div class="wrap hero-in">
+      <p class="eyebrow">Apartment ownership &amp; investment · Mundelein, Illinois</p>
+      <h1 class="h1">Invested in <em>Mundelein.</em></h1>
+      <div class="hero-cta">
+        <a class="btn btn-white" href="#portfolio">See the properties <i>→</i></a>
+        <a class="btn btn-ghost" href="#contact">Invest with us <i>→</i></a>
+      </div>
+      <div class="hero-foot">
+        <div class="ticks" id="ticks" role="group" aria-label="Hero photo"></div>
+        <p class="hero-cap" id="heroCap">Morris Station · 140 apartments</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="state" aria-label="About Hawthorne">
+    <div class="wrap">
+      <p class="state-text rv">Hawthorne Management Services owns and invests in rental communities in <em>Mundelein, Illinois.</em></p>
+      <div class="rule rv" aria-hidden="true"></div>
+      <div class="figs rv">
+        <div><p class="fig" data-count="428">428</p><p class="fig-l">Apartments</p></div>
+        <div><p class="fig" data-count="347142">347,142</p><p class="fig-l">Square feet</p></div>
+        <div><p class="fig" data-count="7">7</p><p class="fig-l">Properties</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="approach">
+    <div class="wrap">
+      <div class="svc-intro rv">
+        <div><p class="eyebrow">How we work</p><h2 class="h2">Every property in one <em>town.</em></h2></div>
+        <div><p class="lede">Being in one place keeps us close to our buildings and to what is happening around them.</p></div>
+      </div>
+    </div>
+    <div class="band">
+      <div class="wrap band-in rv">
+        <figure><img src="img/lv-exterior-3.jpg" alt="Apartment building and parking court at Lakeside Village" loading="lazy"></figure>
+        <div>
+          <p class="eyebrow">For investors</p>
+          <h3>How we invest</h3>
+          <p>We budget for major repairs before they are needed, spend on improvements that raise a building’s value, and report to our investors on how each property is doing.</p>
+          <ul><li>Repairs budgeted in advance</li><li>Improvements that add value</li><li>Reports on every property</li></ul>
+          <a class="btn btn-blue" href="#contact">Talk to us about investing <i>→</i></a>
+        </div>
+      </div>
+    </div>
+    <div class="band blue flip on-dark">
+      <div class="wrap band-in rv">
+        <figure><img src="img/lv-patio.jpg" alt="Outdoor grilling patio at Lakeside Village" loading="lazy"></figure>
+        <div>
+          <p class="eyebrow">In Mundelein</p>
+          <h3>Part of the community</h3>
+          <p>We own here, so it matters to us how the town does. These are some of the local businesses and projects we are affiliated with.</p>
+          <ul><li>Tool Library<span>Community tool lending</span></li><li>MGN Lock Key &amp; Safe<span>Locksmith services</span></li><li>TinaG's<span>Restaurant, Mundelein</span></li><li>FortuneTeller<span>Psychic Vivien, next door to TinaG's</span></li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pf" id="portfolio">
+    <div class="wrap">
+      <div class="pf-head rv">
+        <div><p class="eyebrow">Portfolio</p><h2 class="h2">Seven communities, one <em>hometown.</em></h2></div>
+        <p class="lede">All seven are within a couple of miles of each other. Together they come to 428 apartments, from four on Park Street to 155 at Lakeside Village.</p>
+      </div>
+    </div>
+    <div class="pf-split rv" id="split">
+      <div class="map pf-map" id="map"><div class="lmap" id="homeMap"></div></div>
+      <div class="pf-right">
+        <div class="tiles" id="tiles"></div>
+        <div class="detail" id="detail" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="team" id="team">
+    <div class="wrap">
+      <p class="eyebrow rv">Team</p>
+      <div id="people"></div>
+    </div>
+  </section>
+
+  <section class="res" id="residents">
+    <div class="wrap">
+      <div class="res-grid">
+        <div class="rv">
+          <p class="eyebrow">Find a home</p>
+          <h2 class="h2">You're home with <em>Hawthorne.</em></h2>
+          <p class="lede">Looking for an apartment, or already live in one of ours? Each community has its own website for availability, applications and resident requests.</p>
+        </div>
+        <div class="res-list rv" id="resList"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact on-dark" id="contact">
+    <div class="wrap contact-grid">
+      <div class="rv">
+        <p class="eyebrow">Contact</p>
+        <h2 class="h2">Get in <em>touch.</em></h2>
+        <p class="lede">Investors, residents and neighbors can all reach us here. Tell us who you are and we will get your message to the right person.</p>
+        <dl class="office">
+          <div><dt>Office</dt><dd>Address to be added</dd></div>
+          <div><dt>Phone</dt><dd>To be added</dd></div>
+          <div><dt>Email</dt><dd>To be added</dd></div>
+        </dl>
+      </div>
+      <div class="card rv" id="formCard">
+        <form id="cform" novalidate>
+          <fieldset>
+            <legend>I am</legend>
+            <div class="seg" id="roles">
+              <label><input type="radio" name="role" value="investor" checked><span>An investor</span></label>
+              <label><input type="radio" name="role" value="home"><span>Looking for a home</span></label>
+              <label><input type="radio" name="role" value="resident"><span>A current resident</span></label>
+              <label><input type="radio" name="role" value="other"><span>Something else</span></label>
+            </div>
+          </fieldset>
+          <div class="frow">
+            <label class="field"><span class="flabel">First name</span><input name="first" autocomplete="given-name"></label>
+            <label class="field"><span class="flabel">Last name</span><input name="last" autocomplete="family-name"></label>
+          </div>
+          <div class="frow">
+            <label class="field"><span class="flabel">Email</span><input type="email" name="email" autocomplete="email"></label>
+            <label class="field"><span class="flabel">Phone</span><input type="tel" name="phone" autocomplete="tel"></label>
+          </div>
+          <div class="frow cond" data-for="home resident">
+            <label class="field"><span class="flabel">Which community?</span><select name="community" id="community"></select></label>
+            <label class="field cond" data-for="home"><span class="flabel">When do you want to move?</span>
+              <select name="when"><option>As soon as possible</option><option>Within 1 to 3 months</option><option>In 3 months or more</option><option>Just looking</option></select></label>
+          </div>
+          <p class="hint cond" data-for="resident">For repairs, use your resident portal. It is faster.</p>
+          <div class="frow one">
+            <label class="field"><span class="flabel">Message</span><textarea name="msg"></textarea></label>
+          </div>
+          <!-- Honeypot: hidden from people; robots tend to fill it in -->
+          <div class="hp-field" aria-hidden="true"><label for="website">Website</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+          <!-- Text-message consent: Pastel's standard wording, verbatim, do not edit. Only the company's legal name and the link change per site. -->
+          <p class="sms-disclosure">By submitting this form, you agree to receive text messages from Hawthorne Management Services at the phone number you provided. Message frequency varies. Message and data rates may apply. Reply STOP to opt-out at any time. View our <a href="#privacy-policy">Privacy Policy</a> for more information.</p>
+          <div class="fend">
+            <!-- Cloudflare Turnstile. This is Cloudflare's public test key (always passes); the live site gets its own key and the server checks every answer. -->
+            <div class="cf-turnstile" data-sitekey="1x00000000000000000000AA" data-theme="light"></div>
+            <button class="btn btn-blue" type="submit">Send message <i>→</i></button>
+          </div>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-grid">
+      <div>
+        <a class="logo" href="#top" aria-label="Hawthorne Management Services, home"></a>
+        <p class="ftr-tag">You're home with Hawthorne.</p>
+      </div>
+      <div><h4>Explore</h4><ul>
+        <li><a href="#approach">Approach</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#team">Team</a></li><li><a href="#residents">Find a home</a></li><li><a href="#contact">Contact</a></li>
+      </ul></div>
+      <div><h4>Communities</h4><ul id="ftrProps"></ul></div>
+      <div><h4>Office</h4><ul><li>Mundelein, Illinois</li><li>Address to be added</li><li>Phone to be added</li></ul></div>
+    </div>
+    <div class="ftr-base"><span class="ftr-legal"><img src="img/eho-logo-white.svg" alt="Equal Housing Opportunity" width="40" height="44">© 2026 Hawthorne Management Services.</span><span>Design mockup, not the live site.</span></div>
+  </div>
+</footer>
+
+<div class="opts">
+  <div class="opts-panel" id="optsPanel" hidden>
+    <h5>Logo direction</h5>
+    <div data-opt="logo"><button data-v="blossom">Blossom</button><button data-v="seal">Seal</button><button data-v="rising">Rising roofs</button><button data-v="roof">Roofline</button><button data-v="househ">Roofed H</button><button data-v="gable">Gable A</button><button data-v="word">Wordmark</button><button data-v="caps">Capitals</button></div>
+    <h5>Line under the name</h5>
+    <div data-opt="line"><button data-v="ms">Management Services</button><button data-v="ri">Residential Investment</button></div>
+    <p>These switches are for reviewing the mockup. They are not part of the site.</p>
+  </div>
+  <button class="opts-btn" id="optsBtn" aria-expanded="false">Mockup options</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="map-data.js"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script>
+document.documentElement.classList.add('js');
+/* for presenting: add ?clean to hide the Mockup options button, and ?logo=blossom (or seal, rising…) to open with that logo */
+{ const q = new URLSearchParams(location.search);
+  if (q.has('clean')) document.documentElement.classList.add('clean');
+  if (q.get('logo')) document.documentElement.dataset.logo = q.get('logo');
+  window.SHOT = q.get('at'); }   // ?at=contact puts that section at the top without scrolling, for screenshots
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const fmt = n => n.toLocaleString('en-US');
+
+/* ---------- content ---------- */
+const LV = n => 'img/lv-' + n + '.jpg';
+/* status is 'Completed' or 'Under Construction'. `look` only picks the placeholder drawing used until photos arrive. */
+const PROPS = [
+  { slug: 'lakeside-village', name: 'Lakeside Village', address: '313 S Hickory St', homes: 155, sqft: 110609, status: 'Completed',
+    site: 'https://www.lakesidevillageofmundelein.com', siteLabel: 'lakesidevillageofmundelein.com', ll: [42.25768, -87.99562], lab: 'l',
+    blurb: 'Our largest property. 155 apartments on South Hickory Street, with a clubhouse and a patio with grills.',
+    photos: [[LV('exterior-2'), 'Exterior'], [LV('sign'), 'Entrance'], [LV('patio'), 'Grilling patio'], [LV('clubhouse'), 'Clubhouse'], [LV('kitchen'), 'Kitchen'], [LV('living'), 'Living room'], [LV('exterior-3'), 'Exterior']] },
+  { slug: 'morris-station', name: 'Morris Station', address: '538 Morris Ave', homes: 140, sqft: 138579, status: 'Completed',
+    site: 'https://www.morrisstation.com/', siteLabel: 'morrisstation.com', ll: [42.27231, -88.00076], lab: 'r',
+    blurb: 'Our newest. 140 one- and two-bedroom apartments in downtown Mundelein, many with their own front door and an attached garage. The Metra station is a short walk away.',
+    photos: [['img/ms-1.jpg', 'Exterior'], ['img/user-a.jpg', 'Front doors'], ['img/ms-3.jpg', 'Living room'], ['img/ms-9.jpg', 'Kitchen'], ['img/ms-6.jpg', 'Bedroom'], ['img/ms-2.jpg', 'Balcony']] },
+  { slug: 'woodlands', name: 'Woodlands Apartments', address: '550 Deepwoods Dr', homes: 46, sqft: 30848, status: 'Completed',
+    site: 'https://liveatthewoodlandsapartments.com/', siteLabel: 'liveatthewoodlandsapartments.com', ll: [42.25215, -87.99642], lab: 'r',
+    blurb: '46 renovated studios and one-bedrooms on Deepwoods Drive, on the south side of town near Diamond Lake.',
+    photos: [['img/wd-1.jpg', 'Exterior'], ['img/wd-2.jpg', 'Entrance'], ['img/wd-6.jpg', 'Living area'], ['img/wd-4.jpg', 'Kitchen'], ['img/wd-5.jpg', 'Bedroom']] },
+  { slug: 'lakeside-apartments', name: 'Lakeside Apartments', address: '1351 to 1359 W Maple Ave', homes: 45, sqft: 31654, status: 'Completed',
+    site: 'https://liveatthelakesideapartments.com/', siteLabel: 'liveatthelakesideapartments.com', ll: [42.27584, -88.02258], lab: 'r',
+    blurb: 'Five buildings on the northwest side of town, next to Leo Leathers Park. 45 renovated one- and two-bedroom apartments, with a pond and a picnic area.',
+    photos: [['img/la-1.jpg', 'Exterior'], ['img/la-2.jpg', 'Park and pond'], ['img/la-3.jpg', 'Balcony view'], ['img/la-6.jpg', 'Living room'], ['img/la-5.jpg', 'Kitchen'], ['img/la-4.jpg', 'Garages']] },
+  { slug: 'orchard', name: 'Orchard Apartments', address: '900 E Orchard St', homes: 26, sqft: 26192, status: 'Completed',
+    site: 'https://liveattheorchardapartments.com/', siteLabel: 'liveattheorchardapartments.com', ll: [42.26144, -87.98949], lab: 'r',
+    blurb: '26 renovated apartments on East Orchard Street, close to downtown, Hanrahan Park and the Metra.',
+    photos: [['img/or-1.jpg', 'Exterior'], ['img/or-2.jpg', 'Entrance'], ['img/or-3.jpg', 'Living room'], ['img/or-4.jpg', 'Kitchen'], ['img/or-5.jpg', 'Dining area']] },
+  { slug: 'lake-street', name: 'Lake Street', address: '264 and 270 N Lake St', homes: 12, sqft: 9260, status: 'Completed', ll: [42.26759, -88.00409], lab: 'l',
+    blurb: 'Two six-unit buildings side by side at 264 and 270 North Lake Street.' },
+  { slug: 'park-street', name: 'Park Street', look: 'Mixed-use', address: '10 E Park St', homes: 4, sqft: 0, status: 'Completed', ll: [42.27161, -88.00384], lab: 'l',
+    blurb: 'A small mixed-use building at 10 East Park Street, with four apartments.' }
+];
+const bySlug = Object.fromEntries(PROPS.map(p => [p.slug, p]));
+const href = p => '#property-' + p.slug;   // plain #name addresses, so a link to one property can be shared from the review page
+
+const TEAM = [
+  { name: 'Fitz Anderson', role: 'Owner', mono: 'FA', first: 'Fitz' },
+  { name: 'Owner name', role: 'Owner', mono: 'H' },
+  { name: 'Owner name', role: 'Owner', mono: 'M' },
+  { name: 'Owner name', role: 'Owner', mono: 'S' }
+];
+
+/* ---------- logo ---------- */
+$$('.logo').forEach(a => a.appendChild($('#logo-tpl').content.cloneNode(true)));
+
+/* ---------- placeholder artwork where a photo is still to come ---------- */
+function art(type, label) {
+  let d = '';
+  if (type === 'Townhomes') {
+    for (let i = 0; i < 4; i++) { const x = 40 + i * 82;
+      d += `<path class="art-f" d="M${x} 150l37-34 37 34v80h-74z"/><path class="art-l" d="M${x} 150l37-34 37 34v80h-74zM${x + 14} 160h20v22h-20zM${x + 42} 160h20v22h-20zM${x + 14} 196h20v20h-20zM${x + 46} 196h14v34h-14z"/>`; }
+  } else if (type === 'Mixed-use') {
+    d += '<path class="art-f" d="M90 96h220v134H90z"/><path class="art-l" d="M90 96h220v134H90zM82 88h236v8H82zM90 168h220M104 180h58v50h-58zM176 180h48v50h-48zM238 180h58v50h-58zM98 176h70l-6-8h-58zM232 176h70l-6-8h-58z"/>';
+    for (let i = 0; i < 5; i++) d += `<path class="art-l" d="M${108 + i * 40} 112h22v36h-22z"/>`;
+  } else {
+    d += '<path class="art-f" d="M70 104h260v126H70z"/><path class="art-l" d="M70 104h260v126H70zM62 96h276v8H62zM188 196h24v34h-24z"/>';
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 6; c++) { if (r === 2 && (c === 2 || c === 3)) continue; d += `<path class="art-l" d="M${88 + c * 40} ${118 + r * 36}h22v22h-22z"/>`; }
+  }
+  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${label} photo to come"><rect class="art-bg" width="400" height="300"/><path class="art-l" d="M0 230h400"/>${d}<text class="art-t" x="200" y="262" text-anchor="middle">${label} · photo to come</text></svg>`;
+}
+const lead = p => p.photos ? `<img src="${p.photos[0][0]}" alt="${p.name}, ${p.photos[0][1].toLowerCase()}" loading="lazy" draggable="false">` : art(p.look, 'Exterior');
+
+/* ---------- portfolio tiles ---------- */
+const tiles = $('#tiles');
+tiles.innerHTML = PROPS.map((p, i) => `
+  <a class="pcard${i ? '' : ' wide'}" href="${href(p)}" data-slug="${p.slug}">
+    <div class="pcard-media">${lead(p)}</div>
+    <div class="pcard-body">
+      <h3>${p.name}</h3>
+      <p class="pcard-addr">${p.address}, Mundelein</p>
+      <p class="pcard-foot"><span>${p.homes} apartments · ${p.status}</span><span class="go">View <i>→</i></span></p>
+    </div>
+  </a>`).join('');
+
+/* drag a row sideways with the mouse (touch scrolls natively) */
+function dragScroll(el) {
+  let down = false, moved = false, sx = 0, sl = 0;
+  el.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; down = true; moved = false; sx = e.clientX; sl = el.scrollLeft; });
+  addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - sx; if (!moved && Math.abs(dx) > 6 && el.scrollWidth > el.clientWidth) { moved = true; el.classList.add('dragging'); } if (moved) el.scrollLeft = sl - dx; });
+  addEventListener('pointerup', () => { if (!down) return; down = false; el.classList.remove('dragging'); });
+  el.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  el.addEventListener('dragstart', e => e.preventDefault());
+}
+dragScroll(tiles);
+
+/* ---------- map: real positions, looked up from each address ---------- */
+const BOUNDS = PROPS.map(p => p.ll);
+let homeMap, homeMapMade = false;
+/* The street map is drawn from map-data.js, in the site's own colours, so it needs no map service and works wherever the mockup is hosted. */
+function streetLayer() {
+  const D = window.MAPDATA, X0 = -88.06, Y0 = 42.235, FONT = '"Hanken Grotesk",system-ui,sans-serif';
+  /* unpack to world pixels at zoom 0, with a bounding box for each shape */
+  const shape = (rings, extra) => { const o = { ...extra, r: [], b: [1e9, 1e9, -1e9, -1e9] };
+    for (const a of rings) { let x = 0, y = 0; const q = new Float64Array(a.length);
+      for (let i = 0; i < a.length; i += 2) { x += a[i]; y += a[i + 1];
+        const lat = (Y0 + y / 1e5) * Math.PI / 180, px = (X0 + x / 1e5 + 180) / 360 * 256, py = (1 - Math.log(Math.tan(lat) + 1 / Math.cos(lat)) / Math.PI) / 2 * 256;
+        q[i] = px; q[i + 1] = py; o.b = [Math.min(o.b[0], px), Math.min(o.b[1], py), Math.max(o.b[2], px), Math.max(o.b[3], py)]; }
+      o.r.push(q); } return o; };
+  const parks = D.park.map(([n, r]) => shape(r, { n })), water = D.water.map(([n, r]) => shape(r, { n })), streams = D.stream.map(l => shape([l]));
+  const blds = D.bld.map(r => shape([r])), roads = D.road.map(([k, n, l]) => shape([l], { k, n }));
+  const WIDTH = { 0: [16, 1, 3], 1: [13, .9, 7], 2: [12, 1.4, 9], 3: [11, 1.8, 11], 4: [10, 2.2, 13], 5: [9, 2.5, 14] };   // first zoom shown, width there, width at 17
+  const width = (k, z) => { const [a, w, m] = WIDTH[k]; return z < a ? 0 : Math.min(m * 1.3, w * Math.pow(m / w, (z - a) / (17 - a))); };
+  const measure = document.createElement('canvas').getContext('2d'), labelSets = {};
+  /* names: the important roads first, each placed where the road runs straightest, never overlapping */
+  function labels(z) {
+    if (labelSets[z]) return labelSets[z];
+    const s = 2 ** z, out = [], free = (x, y, w, h) => out.every(o => Math.abs(o.x - x) > (o.w + w) / 2 + 14 || Math.abs(o.y - y) > (o.h + h) / 2 + 10);
+    const put = (n, x, y, a, kind, size) => { measure.font = `${kind === 'road' ? 500 : 600} ${size}px ${FONT}`; const t = measure.measureText(n).width, w = Math.abs(Math.cos(a)) * t + Math.abs(Math.sin(a)) * size, h = Math.abs(Math.sin(a)) * t + Math.abs(Math.cos(a)) * size;
+      if (free(x, y, w, h)) out.push({ n, x, y, a, kind, size, w, h }); return t; };
+    for (const [set, kind] of [[water, 'water'], [parks, 'park']]) for (const o of [...set].sort((p, q) => (q.b[2] - q.b[0]) - (p.b[2] - p.b[0]))) {
+      const w = (o.b[2] - o.b[0]) * s; measure.font = `600 12px ${FONT}`; if (o.n && w > measure.measureText(o.n).width * .9) put(o.n, (o.b[0] + o.b[2]) / 2 * s, (o.b[1] + o.b[3]) / 2 * s, 0, kind, 12); }
+    for (const o of [...roads].sort((p, q) => q.k - p.k)) { if (!o.n || o.k > 5 || o.k === 1 && z < 15 || o.k === 2 && z < 14) continue;
+      const q = o.r[0], size = o.k > 2 ? 12 : 11; measure.font = `500 ${size}px ${FONT}`; const need = measure.measureText(o.n).width * 1.15; let best = null;
+      for (let i = 0; i < q.length - 2; i += 2) for (let j = i + 2, len = 0; j < q.length; j += 2) { len += Math.hypot(q[j] - q[j - 2], q[j + 1] - q[j - 1]) * s; if (len < need) continue;
+        const d = Math.hypot(q[j] - q[i], q[j + 1] - q[i + 1]) * s, f = d / len; if (!best || f > best.f + .001) best = { f, x: (q[i] + q[j]) / 2 * s, y: (q[i + 1] + q[j + 1]) / 2 * s, a: Math.atan2(q[j + 1] - q[i + 1], q[j] - q[i]) }; break; }
+      if (best && best.f > .985) { let a = best.a; if (a > Math.PI / 2) a -= Math.PI; if (a <= -Math.PI / 2) a += Math.PI; put(o.n, best.x, best.y, a, 'road', size); } }
+    return labelSets[z] = out;
+  }
+  const Layer = L.GridLayer.extend({ createTile(c) {
+    const T = 256, R = Math.min(3, Math.max(2, devicePixelRatio || 1)), el = document.createElement('canvas'), g = el.getContext('2d'); el.width = el.height = T * R; g.scale(R, R);
+    const z = c.z, s = 2 ** z, ox = c.x * T, oy = c.y * T, pad = 16;
+    const seen = o => o.b[2] * s > ox - pad && o.b[0] * s < ox + T + pad && o.b[3] * s > oy - pad && o.b[1] * s < oy + T + pad;
+    const path = (set, close) => { g.beginPath(); for (const o of set) if (seen(o)) for (const q of o.r) { for (let i = 0; i < q.length; i += 2) g[i ? 'lineTo' : 'moveTo'](q[i] * s - ox, q[i + 1] * s - oy); if (close) g.closePath(); } };
+    g.lineJoin = g.lineCap = 'round';
+    g.fillStyle = '#F1EEE6'; g.fillRect(0, 0, T, T);
+    path(parks, 1); g.fillStyle = '#DDE6D2'; g.fill('evenodd');
+    path(streams); g.strokeStyle = '#B9D0EA'; g.lineWidth = z > 14 ? 2 : 1; g.stroke();
+    path(water, 1); g.fillStyle = '#B9D0EA'; g.fill('evenodd');
+    if (z >= 15) { path(blds, 1); g.fillStyle = '#DED7C8'; g.fill(); }
+    for (const casing of [1, 0]) for (let k = 0; k <= 5; k++) { const w = width(k, z); if (!w) continue; path(roads.filter(o => o.k === k));
+      g.strokeStyle = casing ? '#D3CCBC' : k > 3 ? '#FBE9BE' : '#fff'; g.lineWidth = w + (casing ? 1.6 : 0); g.stroke(); }
+    path(roads.filter(o => o.k === 9)); g.strokeStyle = '#8D93A3'; g.lineWidth = z > 14 ? 2 : 1.2; g.stroke();
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 3.5;
+    for (const o of labels(z)) { if (o.x + o.w < ox || o.x - o.w > ox + T || o.y + o.h < oy || o.y - o.h > oy + T) continue;
+      g.save(); g.translate(o.x - ox, o.y - oy); g.rotate(o.a); g.font = `${o.kind === 'road' ? 500 : 600} ${o.size}px ${FONT}`;
+      g.strokeStyle = o.kind === 'water' ? '#B9D0EA' : o.kind === 'park' ? '#DDE6D2' : 'rgba(255,255,255,.92)'; g.strokeText(o.n, 0, 0);
+      g.fillStyle = o.kind === 'water' ? '#2F5C94' : o.kind === 'park' ? '#4B6A3C' : '#5A6175'; g.fillText(o.n, 0, 0); g.restore(); }
+    return el;
+  } });
+  return new Layer({ minZoom: 11, maxZoom: 18, attribution: '&copy; OpenStreetMap contributors, Overture Maps Foundation' });
+}
+function buildMap(el) {
+  const mk = p => 'mk' + (p.lab === 'l' ? ' left' : '');
+  const inner = p => `<span class="mk-dot"></span><span class="mk-t">${p.name}</span>`;
+  if (!window.L) {            // map library did not load: still show the pins in their true positions
+    const la = BOUNDS.map(b => b[0]), ln = BOUNDS.map(b => b[1]), a = Math.min(...la), b = Math.max(...la), c = Math.min(...ln), d = Math.max(...ln);
+    el.innerHTML = PROPS.map(p => `<a class="mk-wrap" href="${href(p)}" style="left:${14 + 66 * (p.ll[1] - c) / (d - c)}%;top:${12 + 76 * (b - p.ll[0]) / (b - a)}%"><span class="${mk(p)}" data-slug="${p.slug}" style="position:absolute">${inner(p)}</span></a>`).join('');
+    return null;
+  }
+  const map = L.map(el, { zoomControl: false, scrollWheelZoom: false, dragging: !L.Browser.mobile, boxZoom: false, keyboard: false, zoomSnap: .25 });
+  L.control.zoom({ position: 'bottomright' }).addTo(map);
+  map.fitOpts = () => { const small = el.clientWidth < 520;   // leave room on the right for the name tags
+    return { paddingTopLeft: small ? [36, 36] : [70, 70], paddingBottomRight: small ? [96, 36] : [150, 70] }; };
+  map.fitBounds(BOUNDS, map.fitOpts());                       // the view has to be set before pins can be placed
+  if (window.MAPDATA) streetLayer().addTo(map);
+  PROPS.forEach(p => {
+    const m = L.marker(p.ll, { icon: L.divIcon({ className: mk(p), html: inner(p), iconSize: [0, 0] }), alt: p.name }).addTo(map);
+    m.getElement().dataset.slug = p.slug;
+    m.on('click', () => { location.hash = 'property-' + p.slug; });
+  });
+  return map;
+}
+function showHomeMap() { if (!homeMapMade) { homeMapMade = true; homeMap = buildMap($('#homeMap')); } }
+/* the map follows what is open: one property close up, or all seven */
+function focusMap(p, animate) {
+  $$('#homeMap .mk').forEach(n => n.classList.toggle('on', !!p && n.dataset.slug === p.slug));
+  if (!homeMap) return;
+  homeMap.invalidateSize();
+  if (p) { animate ? homeMap.flyTo(p.ll, 15.5, { duration: 1.1 }) : homeMap.setView(p.ll, 15.5); }
+  else { animate ? homeMap.flyToBounds(BOUNDS, { ...homeMap.fitOpts(), duration: 1 }) : homeMap.fitBounds(BOUNDS, homeMap.fitOpts()); }
+}
+function hl(slug, on) { $$(`#home [data-slug="${slug}"]`).forEach(n => n.classList.toggle('hl', on)); }
+['#map', '#tiles'].forEach(s => { const el = $(s);
+  el.addEventListener('pointerover', e => { const n = e.target.closest('[data-slug]'); if (n) hl(n.dataset.slug, true); });
+  el.addEventListener('pointerout', e => { const n = e.target.closest('[data-slug]'); if (n) hl(n.dataset.slug, false); }); });
+
+/* ---------- team: add `photo: 'img/…'` to a person and the portrait replaces the initials ---------- */
+$('#people').innerHTML = TEAM.map((m, i) => `<article class="owner rv${i % 2 ? ' flip' : ''}">
+  <div class="owner-pic"><div class="owner-block"></div><div class="owner-photo">${m.photo ? `<img src="${m.photo}" alt="${m.name}">` : `<span>${m.mono}</span><small>Portrait to come</small>`}</div></div>
+  <div><h3>${m.name}</h3><p class="owner-role">${m.role}</p>
+    <div class="owner-bio"><p>Biography to come. A first paragraph on what ${m.first || 'this owner'} does at Hawthorne and what they are responsible for.</p><p>A second paragraph on background, experience and ties to Mundelein.</p></div></div>
+</article>`).join('');
+
+/* ---------- residents list, footer list, form select ---------- */
+$('#resList').innerHTML = PROPS.map(p => `<div class="res-row"><div><b>${p.name}</b><small>${p.address}, Mundelein</small></div>${p.site
+  ? `<a href="${p.site}" target="_blank" rel="noopener">Visit website ↗</a>`
+  : `<button data-inquire="${p.slug}">${p.status === 'Under Construction' ? 'Register interest' : 'Inquire'} →</button>`}</div>`).join('');
+$('#ftrProps').innerHTML = PROPS.map(p => `<li><a href="${href(p)}">${p.name}</a></li>`).join('');
+$('#community').innerHTML = '<option value="">Choose a community</option>' + PROPS.map(p => `<option value="${p.slug}">${p.name}</option>`).join('');
+
+/* ---------- contact form: fields and destination follow the answers ---------- */
+const form = $('#cform');
+function syncForm() {
+  const role = form.role.value;
+  $$('.cond', form).forEach(c => c.hidden = !c.dataset.for.split(' ').includes(role));
+}
+form.addEventListener('change', syncForm); syncForm();
+form.addEventListener('submit', e => { e.preventDefault();
+  if (form.website.value) return;                       // the hidden box was filled in: a robot
+  const token = (form.querySelector('[name="cf-turnstile-response"]') || {}).value;
+  if (window.turnstile && !token) { $('#formStatus').textContent = 'Please complete the "Verify you are human" check.'; return; }
+  $('#formCard').innerHTML = `<div class="sent"><p class="eyebrow">Sent</p><h3 style="margin-top:20px">Thank you.</h3><p>On the live site your message would now be on its way. This is a mockup, so nothing was sent.</p><button class="btn btn-line" id="formAgain">Back to the form</button></div>`;
+  $('#formAgain').onclick = () => { form.reset(); $('#formCard').replaceChildren(form); $('#formStatus').textContent = ''; syncForm(); }; });
+function inquire(slug) {
+  if (!$('#cform')) return;
+  form.role.value = 'home'; form.community.value = slug; syncForm();
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-inquire]'); if (!b) return;
+  inquire(b.dataset.inquire);
+  // if the address already says #contact nothing would change, so move there directly
+  if (location.hash === '#contact') { e.preventDefault(); $('#contact').scrollIntoView({ behavior: 'smooth' }); }
+  else if (b.tagName === 'BUTTON') location.hash = 'contact'; });
+
+/* ---------- a property opens in place, beside the map ---------- */
+let current = null, firstRoute = true;
+/* go to a place on the page; on first arrival, go again once fonts and photos have settled the layout */
+function settle(first, go) {
+  if (window.SHOT) return;
+  requestAnimationFrame(go);
+  if (first) { addEventListener('load', go, { once: true }); if (document.fonts) document.fonts.ready.then(go); }
+}
+function renderDetail(p) {
+  const i = PROPS.indexOf(p), prev = PROPS[(i + PROPS.length - 1) % PROPS.length], next = PROPS[(i + 1) % PROPS.length];
+  const photos = p.photos || [[null, 'Exterior'], [null, 'Interior'], [null, 'Grounds']];
+  const site = p.site ? `<dd><a href="${p.site}" target="_blank" rel="noopener">View website ↗</a></dd>` : '<dd class="tbc">Inquiries through Hawthorne</dd>';
+  $('#detail').innerHTML = `<article class="d-in" aria-label="${p.name}">
+    <div class="d-bar"><a href="#portfolio">← All properties</a><nav aria-label="Other properties"><a href="${href(prev)}">← ${prev.name}</a><a href="${href(next)}">${next.name} →</a></nav></div>
+    <p class="eyebrow">Mundelein, Illinois · ${p.status}</p>
+    <h3 class="d-name" id="dName" tabindex="-1">${p.name}</h3>
+    <p class="d-meta"><span>${p.address}, Mundelein, IL 60060</span><span>${p.homes} apartments</span></p>
+    <div class="strip" id="strip">${photos.map(([src, cap]) => `<figure>${src ? `<img src="${src}" alt="${p.name}, ${cap.toLowerCase()}" loading="lazy" draggable="false">` : art(p.look, cap)}${src ? `<figcaption>${cap}</figcaption>` : ''}</figure>`).join('')}</div>
+    <div class="d-photos-foot"><span class="count" id="dCount">1 / ${photos.length}</span><div class="arrows"><button class="arrow" id="dPrev" aria-label="Previous photo">←</button><button class="arrow" id="dNext" aria-label="Next photo">→</button></div></div>
+    <p class="d-lede">${p.blurb}</p>
+    <p class="more">${p.site ? 'Floor plans, availability and applications are on the property\'s own website.' : 'For availability, send us an inquiry.'}</p>
+    <dl class="spec">
+      <div><dt>Location</dt><dd>Mundelein, Illinois</dd></div>
+      <div><dt>Apartments</dt><dd>${p.homes}</dd></div>
+      <div><dt>Square feet</dt>${p.sqft ? `<dd>${fmt(p.sqft)}</dd>` : '<dd class="tbc">To come</dd>'}</div>
+      <div><dt>Status</dt><dd>${p.status}</dd></div>
+      <div class="spec-wide"><dt>Website</dt>${site}</div>
+    </dl>
+    <div class="d-actions">
+      ${p.site ? `<a class="btn btn-blue" href="${p.site}" target="_blank" rel="noopener">Visit the community website <i>↗</i></a>` : ''}
+      <a class="btn ${p.site ? 'btn-line' : 'btn-blue'}" href="#contact" data-inquire="${p.slug}">${p.status === 'Under Construction' ? 'Register interest' : 'Inquire about this property'} <i>→</i></a>
+    </div>
+    <a class="d-next" href="${href(next)}"><span><small>Next property</small><b>${next.name}</b></span><i>→</i></a>
+  </article>`;
+  const strip = $('#strip'); dragScroll(strip);
+  const w = () => strip.firstElementChild.offsetWidth + 12;
+  $('#dPrev').onclick = () => strip.scrollBy({ left: -w(), behavior: 'smooth' });
+  $('#dNext').onclick = () => strip.scrollBy({ left: w(), behavior: 'smooth' });
+  strip.addEventListener('scroll', () => { const atEnd = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 4;
+    $('#dCount').textContent = (atEnd ? photos.length : Math.min(photos.length, Math.round(strip.scrollLeft / w()) + 1)) + ' / ' + photos.length; }, { passive: true });
+}
+function openDetail(p) {
+  current = p.slug;
+  $('#tiles').hidden = true; $('#detail').hidden = false;
+  renderDetail(p);
+  document.title = p.name + ' | Hawthorne Management Services';
+  focusMap(p, !firstRoute);
+  const first = firstRoute;   // map and panel fill the window
+  settle(first, () => scrollTo({ top: $('#split').offsetTop - $('#hdr').offsetHeight, behavior: first ? 'instant' : 'smooth' }));
+  $('#dName').focus({ preventScroll: true });
+}
+function closeDetail() {
+  if (!current) return;
+  current = null;
+  $('#detail').hidden = true; $('#detail').innerHTML = ''; $('#tiles').hidden = false;
+  focusMap(null, true);
+}
+
+/* ---------- routing: every property keeps its own address, but opens inside the page ---------- */
+const HOME_TITLE = document.title;
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+function route() {
+  const h = location.hash, m = h.match(/^#(?:property-|\/portfolio\/)([\w-]+)/), p = m && bySlug[m[1]];
+  document.documentElement.classList.remove('menu-open'); $('#burger').setAttribute('aria-expanded', 'false');
+  showHomeMap();
+  if (p) openDetail(p);
+  else { closeDetail(); document.title = HOME_TITLE;
+    const t = h.length > 1 && !h.startsWith('#/') && document.getElementById(h.slice(1));
+    const first = firstRoute;
+    if (t) settle(first, () => t.scrollIntoView({ behavior: first ? 'instant' : 'smooth' })); }
+  firstRoute = false;
+  onScroll();
+}
+addEventListener('hashchange', route);
+addEventListener('keydown', e => { if (e.key === 'Escape' && current) location.hash = 'portfolio'; });
+
+/* ---------- header, menu ---------- */
+function onScroll() { $('#hdr').classList.toggle('solid', scrollY > 40 || !!window.SHOT); }
+addEventListener('scroll', onScroll, { passive: true });
+$('#burger').onclick = () => { const o = document.documentElement.classList.toggle('menu-open'); $('#burger').setAttribute('aria-expanded', o); };
+
+/* ---------- hero photos ---------- */
+const slides = $$('.slide'); let cur = 0, timer;
+$('#ticks').innerHTML = slides.map((_, i) => `<button aria-label="Photo ${i + 1}"${i ? '' : ' class="on"'}></button>`).join('');
+function showSlide(i) { cur = i; slides.forEach((s, j) => s.classList.toggle('on', j === i)); $$('#ticks button').forEach((b, j) => b.classList.toggle('on', j === i)); $('#heroCap').textContent = slides[i].dataset.cap; }
+function play() { clearInterval(timer); timer = setInterval(() => showSlide((cur + 1) % slides.length), 6500); }
+$('#ticks').onclick = e => { const b = e.target.closest('button'); if (b) { showSlide([...b.parentNode.children].indexOf(b)); play(); } };
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !document.documentElement.classList.contains('clean')) play();
+
+/* ---------- reveal on scroll, counting figures ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('in'); io.unobserve(e.target);
+  $$('[data-count]', e.target).forEach(count); }), { threshold: .12 });
+$$('.rv').forEach(n => io.observe(n));
+function count(el) { const n = +el.dataset.count, t0 = performance.now();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  (function tick(t) { const k = Math.min(1, (t - t0) / 1300), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(Math.round(n * e)); if (k < 1) requestAnimationFrame(tick); })(t0); }
+
+/* ---------- mockup options ---------- */
+$('#optsBtn').onclick = () => { const p = $('#optsPanel'); p.hidden = !p.hidden; $('#optsBtn').setAttribute('aria-expanded', !p.hidden); };
+function syncOpts() { $$('[data-opt]').forEach(g => $$('button', g).forEach(b => b.setAttribute('aria-pressed', document.documentElement.dataset[g.dataset.opt] === b.dataset.v))); }
+$('#optsPanel').onclick = e => { const b = e.target.closest('button[data-v]'); if (!b) return; document.documentElement.dataset[b.parentNode.dataset.opt] = b.dataset.v; syncOpts(); };
+syncOpts();
+
+if (window.SHOT) {   // screenshot mode: hide everything above the chosen section
+  const id = SHOT === 'split' ? 'portfolio' : SHOT; let hit = false;
+  $$('#home > section').forEach(sec => { if (sec.id === id) hit = true; if (!hit) sec.hidden = true; });
+  document.documentElement.classList.add('shot'); if (SHOT === 'split') document.documentElement.classList.add('shot-split');
+}
+route();
+</script>
+</body>
+</html>
